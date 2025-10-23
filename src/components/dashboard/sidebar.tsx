@@ -59,14 +59,14 @@ export function Sidebar() {
   }
 
   return (
-    <div className="flex flex-col h-full bg-gradient-to-b from-purple-900 to-blue-900 text-white">
-      <div className="p-6">
-        <Link href="/dashboard" className="text-2xl font-bold">
+    <div className="flex flex-col h-full bg-gradient-to-b from-[#3d3228] via-[#2d2520] to-[#1a1612] text-foreground border-r border-border/40">
+      <div className="p-6 border-b border-border/20">
+        <Link href="/dashboard" className="text-2xl font-bold bg-gradient-to-r from-[#A68968] to-[#E8DCC8] bg-clip-text text-transparent">
           Slottie
         </Link>
       </div>
 
-      <nav className="flex-1 px-4 space-y-2">
+      <nav className="flex-1 px-4 space-y-2 py-4">
         {menuItems.map((item) => {
           const Icon = item.icon
           const isActive = pathname === item.href
@@ -76,24 +76,24 @@ export function Sidebar() {
               key={item.href}
               href={item.href}
               className={cn(
-                "flex items-center gap-3 px-4 py-3 rounded-lg transition-colors",
+                "flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200",
                 isActive
-                  ? "bg-white/20 text-white"
-                  : "text-white/70 hover:bg-white/10 hover:text-white"
+                  ? "bg-accent/20 text-accent-foreground border border-accent/30 shadow-sm"
+                  : "text-muted-foreground hover:bg-accent/10 hover:text-foreground"
               )}
             >
               <Icon size={20} />
-              <span>{item.title}</span>
+              <span className="font-medium">{item.title}</span>
             </Link>
           )
         })}
       </nav>
 
-      <div className="p-4 border-t border-white/10">
+      <div className="p-4 border-t border-border/20">
         <Button
           onClick={handleLogout}
           variant="ghost"
-          className="w-full justify-start text-white/70 hover:text-white hover:bg-white/10"
+          className="w-full justify-start text-muted-foreground hover:text-foreground hover:bg-accent/10"
         >
           <LogOut size={20} className="mr-3" />
           Logout

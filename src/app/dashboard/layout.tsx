@@ -17,6 +17,12 @@ export default function DashboardLayout({
 
   useEffect(() => {
     const checkAuth = async () => {
+      // Testing mode: bypass authentication
+      // Comment this out and uncomment the code below to enable real auth
+      setLoading(false)
+      return
+
+      /* Real authentication (uncomment when Supabase is configured):
       const { data: { session } } = await supabase.auth.getSession()
 
       if (!session) {
@@ -24,10 +30,12 @@ export default function DashboardLayout({
       } else {
         setLoading(false)
       }
+      */
     }
 
     checkAuth()
 
+    /* Real auth listener (uncomment when Supabase is configured):
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (!session) {
         router.push('/auth/login')
@@ -37,14 +45,15 @@ export default function DashboardLayout({
     return () => {
       subscription.unsubscribe()
     }
+    */
   }, [router])
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-purple-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading...</p>
+          <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-muted-foreground">Loading...</p>
         </div>
       </div>
     )
@@ -73,7 +82,7 @@ export default function DashboardLayout({
       {/* Main content */}
       <div className="flex-1 flex flex-col overflow-hidden">
         <Header onMenuClick={() => setSidebarOpen(true)} />
-        <main className="flex-1 overflow-y-auto bg-gray-50">
+        <main className="flex-1 overflow-y-auto bg-background">
           {children}
         </main>
       </div>

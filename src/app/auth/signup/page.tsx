@@ -67,28 +67,32 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-600 via-blue-600 to-purple-700 p-4">
-      <Card className="w-full max-w-md">
+    <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+      {/* Background gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-[#2d2520] via-[#1a1612] to-[#0f0d0b]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,_#8B7355_0%,_transparent_50%)] opacity-10" />
+
+      <Card className="w-full max-w-md relative z-10 bg-card border-border shadow-2xl">
         <CardHeader className="space-y-1">
           <div className="flex justify-center mb-4">
-            <Link href="/" className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+            <Link href="/" className="text-3xl font-bold bg-gradient-to-r from-[#A68968] to-[#E8DCC8] bg-clip-text text-transparent">
               Slottie
             </Link>
           </div>
-          <CardTitle className="text-2xl text-center">Create an account</CardTitle>
-          <CardDescription className="text-center">
+          <CardTitle className="text-2xl text-center text-card-foreground">Create an account</CardTitle>
+          <CardDescription className="text-center text-muted-foreground">
             Start filling your empty slots today
           </CardDescription>
         </CardHeader>
         <form onSubmit={handleSignup}>
           <CardContent className="space-y-4">
             {error && (
-              <div className="bg-red-50 text-red-600 p-3 rounded-md text-sm">
+              <div className="bg-destructive/10 text-destructive p-3 rounded-md text-sm border border-destructive/20">
                 {error}
               </div>
             )}
             <div className="space-y-2">
-              <Label htmlFor="clinicName">Clinic Name</Label>
+              <Label htmlFor="clinicName" className="text-card-foreground">Clinic Name</Label>
               <Input
                 id="clinicName"
                 type="text"
@@ -97,10 +101,11 @@ export default function SignupPage() {
                 onChange={(e) => setClinicName(e.target.value)}
                 required
                 disabled={loading}
+                className="bg-background border-border text-foreground"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email" className="text-card-foreground">Email</Label>
               <Input
                 id="email"
                 type="email"
@@ -109,10 +114,11 @@ export default function SignupPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 disabled={loading}
+                className="bg-background border-border text-foreground"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password" className="text-card-foreground">Password</Label>
               <Input
                 id="password"
                 type="password"
@@ -121,10 +127,11 @@ export default function SignupPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 disabled={loading}
+                className="bg-background border-border text-foreground"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="confirmPassword">Confirm Password</Label>
+              <Label htmlFor="confirmPassword" className="text-card-foreground">Confirm Password</Label>
               <Input
                 id="confirmPassword"
                 type="password"
@@ -133,20 +140,21 @@ export default function SignupPage() {
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 required
                 disabled={loading}
+                className="bg-background border-border text-foreground"
               />
             </div>
           </CardContent>
           <CardFooter className="flex flex-col space-y-4">
             <Button
               type="submit"
-              className="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"
+              className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
               disabled={loading}
             >
               {loading ? 'Creating account...' : 'Create Account'}
             </Button>
-            <p className="text-center text-sm text-gray-600">
+            <p className="text-center text-sm text-muted-foreground">
               Already have an account?{' '}
-              <Link href="/auth/login" className="text-purple-600 hover:underline font-semibold">
+              <Link href="/auth/login" className="text-primary hover:underline font-semibold">
                 Sign in
               </Link>
             </p>
