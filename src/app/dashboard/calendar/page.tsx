@@ -117,112 +117,108 @@ export default function CalendarPage() {
         </CardHeader>
       </Card>
 
-      {/* Appointments List */}
-      <div className="grid gap-6 lg:grid-cols-3">
-        {/* Today's Schedule */}
-        <div className="lg:col-span-2 space-y-4">
-          <Card>
-            <CardHeader>
-              <CardTitle>Today's Schedule</CardTitle>
-              <CardDescription>
-                {mockAppointments.length} appointments scheduled
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              {mockAppointments.map((appointment) => (
-                <div
-                  key={appointment.id}
-                  className={`p-4 rounded-lg border-2 ${getStatusColor(appointment.status)}`}
-                >
-                  <div className="flex items-start justify-between">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-2">
-                        <Clock size={16} />
-                        <span className="font-semibold">{appointment.time}</span>
-                        <span className="px-2 py-0.5 text-xs rounded-full bg-white/50 capitalize">
-                          {appointment.status}
-                        </span>
-                      </div>
-                      <p className="font-medium text-gray-900">{appointment.service}</p>
-                      {appointment.customer && (
-                        <p className="text-sm mt-1">Customer: {appointment.customer}</p>
-                      )}
-                      <div className="flex items-center gap-2 mt-2">
-                        <DollarSign size={14} />
-                        <span className="text-sm font-medium">${appointment.price}</span>
-                        {appointment.discount && (
-                          <span className="text-xs bg-[#8B7355] text-white px-2 py-0.5 rounded">
-                            {appointment.discount}% OFF
-                          </span>
-                        )}
-                      </div>
+      {/* Today's Schedule - Hourly View */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Today's Schedule</CardTitle>
+          <CardDescription>
+            {mockAppointments.length} appointments scheduled
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 border rounded-lg overflow-hidden">
+            {/* Time column */}
+            <div className="lg:col-span-2 bg-muted/20 p-4">
+              <div className="space-y-1">
+                {Array.from({ length: 24 }, (_, i) => {
+                  const hour = i
+                  const timeString = `${hour.toString().padStart(2, '0')}:00`
+                  return (
+                    <div key={hour} className="h-16 flex items-center text-sm text-muted-foreground">
+                      {timeString}
                     </div>
-                    <div className="flex gap-2">
-                      {appointment.status === 'open' && (
-                        <Button size="sm" className="bg-[#8B7355] hover:bg-[#6B5444]">
-                          Send Offer
-                        </Button>
-                      )}
-                      {appointment.status === 'canceled' && (
-                        <Button size="sm" variant="outline">
-                          Re-open
-                        </Button>
-                      )}
-                      {appointment.status === 'booked' && (
-                        <Button size="sm" variant="outline">
-                          View Details
-                        </Button>
+                  )
+                })}
+              </div>
+            </div>
+
+            {/* Schedule column */}
+            <div className="lg:col-span-10 relative">
+              <div className="absolute inset-0">
+                {Array.from({ length: 24 }, (_, i) => {
+                  const hour = i
+                  const timeString = `${hour.toString().padStart(2, '0')}:00`
+                  
+                  // Find appointments for this hour
+                  const hourAppointments = mockAppointments.filter(apt => {
+                    const aptHour = parseInt(apt.time.split(':')[0])
+                    return aptHour === hour
+                  })
+
+                  return (
+                    <div key={hour} className="h-16 border-b border-border/50 relative">
+                      {hourAppointments.length > 0 ? (
+                        hourAppointments.map((appointment, index) => (
+                          <div
+                            key={`${appointment.id}-${index}`}
+                            className={`absolute inset-0 m-1 rounded-md p-2 ${getStatusColor(appointment.status)} flex items-center justify-between`}
+                          >
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center gap-2 mb-1">
+                                <span className="font-semibold text-sm">{appointment.time}</span>
+                                <span className="px-2 py-0.5 text-xs rounded-full bg-white/50 capitalize">
+                                  {appointment.status}
+                                </span>
+                              </div>
+                              <p className="font-medium text-sm truncate">{appointment.service}</p>
+                              {appointment.customer && (
+                                <p className="text-xs truncate">{appointment.customer}</p>
+                              )}
+                              <div className="flex items-center gap-1 mt-1">
+                                <DollarSign size={12} />
+                                <span className="text-xs font-medium">${appointment.price}</span>
+                                {appointment.discount && (
+                                  <span className="text-xs bg-[#8B7355] text-white px-1 py-0.5 rounded">
+                                    {appointment.discount}% OFF
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                            <div className="flex gap-1 ml-2">
+                              {appointment.status === 'open' && (
+                                <Button size="sm" className="bg-[#8B7355] hover:bg-[#6B5444] text-xs px-2 py-1 h-6">
+                                  Send Offer
+                                </Button>
+                              )}
+                              {appointment.status === 'canceled' && (
+                                <Button size="sm" variant="outline" className="text-xs px-2 py-1 h-6">
+                                  Re-open
+                                </Button>
+                              )}
+                              {appointment.status === 'booked' && (
+                                <Button size="sm" variant="outline" className="text-xs px-2 py-1 h-6">
+                                  View
+                                </Button>
+                              )}
+                            </div>
+                          </div>
+                        ))
+                      ) : (
+                        <div className="h-full flex items-center justify-center">
+                          <div className="text-center text-muted-foreground">
+                            <div className="text-xs">Available</div>
+                            <div className="text-xs opacity-50">Click to book</div>
+                          </div>
+                        </div>
                       )}
                     </div>
-                  </div>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Quick Stats & Actions */}
-        <div className="space-y-4">
-          <Card>
-            <CardHeader>
-              <CardTitle>Quick Stats</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div>
-                <p className="text-sm text-gray-600">Booked</p>
-                <p className="text-2xl font-bold text-[#7A9D7E]">2</p>
+                  )
+                })}
               </div>
-              <div>
-                <p className="text-sm text-gray-600">Open Slots</p>
-                <p className="text-2xl font-bold text-[#D4A574]">1</p>
-              </div>
-              <div>
-                <p className="text-sm text-gray-600">Canceled</p>
-                <p className="text-2xl font-bold text-[#8B7355]">1</p>
-              </div>
-              <div>
-                <p className="text-sm text-gray-600">Potential Revenue</p>
-                <p className="text-2xl font-bold text-[#A68968]">$150</p>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-gradient-to-br from-[#8B7355] to-[#6B5444] text-white border-0">
-            <CardHeader>
-              <CardTitle>Calendar Sync</CardTitle>
-              <CardDescription className="text-white/80">
-                Connect your scheduling system
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button className="w-full bg-white text-[#8B7355] hover:bg-gray-100">
-                <CalendarIcon className="mr-2" size={20} />
-                Connect Now
-              </Button>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   )
 }
