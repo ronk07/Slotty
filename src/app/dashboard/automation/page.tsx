@@ -15,7 +15,9 @@ import {
   Bell,
   Edit,
   Trash2,
-  Power
+  Power,
+  ChevronDown,
+  ChevronUp
 } from 'lucide-react'
 
 // Mock data for demonstration
@@ -49,6 +51,7 @@ const mockRules = [
 export default function AutomationPage() {
   const [showCreateModal, setShowCreateModal] = useState(false)
   const [rules, setRules] = useState(mockRules)
+  const [isInfoExpanded, setIsInfoExpanded] = useState(false)
 
   const getChannelIcon = (channel: string) => {
     switch (channel) {
@@ -82,16 +85,28 @@ export default function AutomationPage() {
 
       {/* Info Banner */}
       <Card className="bg-[#D4A574]/10 border-[#D4A574]/20">
-        <CardHeader>
+        <CardHeader 
+          className="cursor-pointer hover:bg-[#D4A574]/5 transition-colors"
+          onClick={() => setIsInfoExpanded(!isInfoExpanded)}
+        >
           <div className="flex items-start gap-3">
             <Zap className="text-[#D4A574] mt-1" size={24} />
-            <div>
+            <div className="flex-1">
               <CardTitle className="text-[#D4A574]">How Automation Works</CardTitle>
-              <CardDescription className="text-[#D4A574]/80 mt-2">
-                When a cancellation occurs, Slottie automatically applies your rules based on how much time
-                remains until the appointment. The system sends personalized offers via your chosen channels
-                to maximize bookings.
-              </CardDescription>
+              {isInfoExpanded && (
+                <CardDescription className="text-[#D4A574]/80 mt-2">
+                  When a cancellation occurs, Slottie automatically applies your rules based on how much time
+                  remains until the appointment. The system sends personalized offers via your chosen channels
+                  to maximize bookings.
+                </CardDescription>
+              )}
+            </div>
+            <div className="mt-1">
+              {isInfoExpanded ? (
+                <ChevronUp className="text-[#D4A574]" size={20} />
+              ) : (
+                <ChevronDown className="text-[#D4A574]" size={20} />
+              )}
             </div>
           </div>
         </CardHeader>
@@ -167,7 +182,7 @@ export default function AutomationPage() {
                       {rule.channels.map((channel) => (
                         <span
                           key={channel}
-                          className="px-2 py-1 text-xs bg-white border rounded-md flex items-center gap-1"
+                          className="px-2 py-1 text-xs bg-[#8B7355]/20 text-[#8B7355] border border-[#8B7355]/30 rounded-md flex items-center gap-1"
                         >
                           {getChannelIcon(channel)}
                           {channel}

@@ -172,8 +172,8 @@ export default function AudiencePage() {
                   </div>
 
                   <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-gray-900">{customer.name}</p>
-                    <div className="flex items-center gap-4 mt-1 text-sm text-gray-600">
+                    <p className="font-semibold text-white">{customer.name}</p>
+                    <div className="flex items-center gap-4 mt-1 text-sm text-gray-300">
                       <span className="flex items-center gap-1">
                         <Mail size={14} />
                         {customer.email}

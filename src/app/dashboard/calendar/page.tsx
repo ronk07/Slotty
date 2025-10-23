@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import React, { useState } from 'react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import {
@@ -54,6 +54,16 @@ const mockAppointments = [
 
 export default function CalendarPage() {
   const [selectedDate, setSelectedDate] = useState(new Date())
+  const [currentTime, setCurrentTime] = useState(new Date())
+
+  // Update current time every minute
+  React.useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTime(new Date())
+    }, 60000) // Update every minute
+
+    return () => clearInterval(timer)
+  }, [])
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -132,9 +142,12 @@ export default function CalendarPage() {
               <div className="space-y-1">
                 {Array.from({ length: 24 }, (_, i) => {
                   const hour = i
-                  const timeString = `${hour.toString().padStart(2, '0')}:00`
+                  const timeString = hour === 0 ? '12:00 AM' : 
+                                   hour < 12 ? `${hour}:00 AM` :
+                                   hour === 12 ? '12:00 PM' : 
+                                   `${hour - 12}:00 PM`
                   return (
-                    <div key={hour} className="h-16 flex items-center text-sm text-muted-foreground">
+                    <div key={hour} className="h-20 flex items-center text-sm text-muted-foreground">
                       {timeString}
                     </div>
                   )
@@ -145,6 +158,28 @@ export default function CalendarPage() {
             {/* Schedule column */}
             <div className="lg:col-span-10 relative">
               <div className="absolute inset-0">
+                {/* Current time indicator line */}
+                {(() => {
+                  const now = currentTime
+                  const currentHour = now.getHours()
+                  const currentMinute = now.getMinutes()
+                  const currentHourPosition = currentHour * 80 // 80px per hour
+                  const minuteOffset = (currentMinute / 60) * 80 // Offset within the hour
+                  const linePosition = currentHourPosition + minuteOffset
+                  
+                  return (
+                    <div 
+                      className="absolute left-0 right-0 z-10 pointer-events-none"
+                      style={{ top: `${linePosition}px` }}
+                    >
+                      <div className="flex items-center">
+                        <div className="w-3 h-3 bg-red-500 rounded-full -ml-1.5"></div>
+                        <div className="h-0.5 bg-red-500 flex-1"></div>
+                      </div>
+                    </div>
+                  )
+                })()}
+                
                 {Array.from({ length: 24 }, (_, i) => {
                   const hour = i
                   const timeString = `${hour.toString().padStart(2, '0')}:00`
@@ -156,50 +191,58 @@ export default function CalendarPage() {
                   })
 
                   return (
-                    <div key={hour} className="h-16 border-b border-border/50 relative">
+                    <div key={hour} className="h-20 border-b border-border/50 relative">
                       {hourAppointments.length > 0 ? (
                         hourAppointments.map((appointment, index) => (
                           <div
                             key={`${appointment.id}-${index}`}
-                            className={`absolute inset-0 m-1 rounded-md p-2 ${getStatusColor(appointment.status)} flex items-center justify-between`}
+                            className={`absolute inset-0 m-1 rounded-md p-2 ${getStatusColor(appointment.status)} flex flex-col overflow-hidden`}
                           >
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center gap-2 mb-1">
-                                <span className="font-semibold text-sm">{appointment.time}</span>
-                                <span className="px-2 py-0.5 text-xs rounded-full bg-white/50 capitalize">
+                            {/* Top row with time and status */}
+                            <div className="flex items-center justify-between mb-1 flex-shrink-0">
+                              <div className="flex items-center gap-1 min-w-0">
+                                <span className="font-semibold text-xs whitespace-nowrap">{appointment.time}</span>
+                                <span className="px-1.5 py-0.5 text-xs rounded-full bg-white/50 capitalize whitespace-nowrap">
                                   {appointment.status}
                                 </span>
                               </div>
-                              <p className="font-medium text-sm truncate">{appointment.service}</p>
-                              {appointment.customer && (
-                                <p className="text-xs truncate">{appointment.customer}</p>
-                              )}
-                              <div className="flex items-center gap-1 mt-1">
-                                <DollarSign size={12} />
-                                <span className="text-xs font-medium">${appointment.price}</span>
-                                {appointment.discount && (
-                                  <span className="text-xs bg-[#8B7355] text-white px-1 py-0.5 rounded">
-                                    {appointment.discount}% OFF
-                                  </span>
+                              <div className="flex gap-1 flex-shrink-0">
+                                {appointment.status === 'open' && (
+                                  <Button size="sm" className="bg-[#8B7355] hover:bg-[#6B5444] text-xs px-1.5 py-0.5 h-4">
+                                    Send
+                                  </Button>
+                                )}
+                                {appointment.status === 'canceled' && (
+                                  <Button size="sm" variant="outline" className="text-xs px-1.5 py-0.5 h-4">
+                                    Re-open
+                                  </Button>
+                                )}
+                                {appointment.status === 'booked' && (
+                                  <Button size="sm" variant="outline" className="text-xs px-1.5 py-0.5 h-4">
+                                    View
+                                  </Button>
                                 )}
                               </div>
                             </div>
-                            <div className="flex gap-1 ml-2">
-                              {appointment.status === 'open' && (
-                                <Button size="sm" className="bg-[#8B7355] hover:bg-[#6B5444] text-xs px-2 py-1 h-6">
-                                  Send Offer
-                                </Button>
-                              )}
-                              {appointment.status === 'canceled' && (
-                                <Button size="sm" variant="outline" className="text-xs px-2 py-1 h-6">
-                                  Re-open
-                                </Button>
-                              )}
-                              {appointment.status === 'booked' && (
-                                <Button size="sm" variant="outline" className="text-xs px-2 py-1 h-6">
-                                  View
-                                </Button>
-                              )}
+                            
+                            {/* Service name */}
+                            <p className="font-medium text-xs mb-1 truncate flex-shrink-0">{appointment.service}</p>
+                            
+                            {/* Customer and price row */}
+                            <div className="flex items-center justify-between flex-shrink-0">
+                              <div className="flex-1 min-w-0 mr-2">
+                                {appointment.customer && (
+                                  <p className="text-xs truncate">{appointment.customer}</p>
+                                )}
+                              </div>
+                              <div className="flex items-center gap-1 flex-shrink-0">
+                                <span className="text-xs font-medium">${appointment.price}</span>
+                                {appointment.discount && (
+                                  <span className="text-xs bg-[#8B7355] text-white px-1 py-0.5 rounded">
+                                    {appointment.discount}%
+                                  </span>
+                                )}
+                              </div>
                             </div>
                           </div>
                         ))
