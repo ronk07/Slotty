@@ -164,7 +164,7 @@ export default function AudiencePage() {
             {filteredCustomers.map((customer) => (
               <div
                 key={customer.id}
-                className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 transition"
+                className="flex items-center justify-between p-4 border rounded-lg hover:bg-muted/20 transition"
               >
                 <div className="flex items-center gap-4 flex-1">
                   <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#8B7355] to-[#6B5444] flex items-center justify-center text-white font-semibold text-lg">
