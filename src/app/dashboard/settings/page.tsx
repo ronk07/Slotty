@@ -52,7 +52,7 @@ export default function SettingsPage() {
               <Input id="address" defaultValue="123 Main St, City, State" />
             </div>
           </div>
-          <Button className="bg-purple-600 hover:bg-purple-700">
+          <Button className="bg-[#8B7355] hover:bg-[#6B5444]">
             Save Changes
           </Button>
         </CardContent>
@@ -66,7 +66,7 @@ export default function SettingsPage() {
         <Card>
           <CardHeader>
             <div className="flex items-center gap-2">
-              <Calendar className="text-purple-600" size={24} />
+              <Calendar className="text-[#8B7355]" size={24} />
               <div>
                 <CardTitle>Scheduling Systems</CardTitle>
                 <CardDescription>Connect your appointment calendar</CardDescription>
@@ -76,7 +76,7 @@ export default function SettingsPage() {
           <CardContent className="space-y-3">
             <div className="flex items-center justify-between p-4 border rounded-lg">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center text-white font-bold">
+                <div className="w-12 h-12 bg-gradient-to-br from-[#D4A574] to-[#A68968] rounded-lg flex items-center justify-center text-white font-bold">
                   A
                 </div>
                 <div>
@@ -91,7 +91,7 @@ export default function SettingsPage() {
 
             <div className="flex items-center justify-between p-4 border rounded-lg">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg flex items-center justify-center text-white font-bold">
+                <div className="w-12 h-12 bg-gradient-to-br from-[#8B7355] to-[#6B5444] rounded-lg flex items-center justify-center text-white font-bold">
                   M
                 </div>
                 <div>
@@ -125,7 +125,7 @@ export default function SettingsPage() {
         <Card>
           <CardHeader>
             <div className="flex items-center gap-2">
-              <MessageSquare className="text-blue-600" size={24} />
+              <MessageSquare className="text-[#D4A574]" size={24} />
               <div>
                 <CardTitle>Messaging Services</CardTitle>
                 <CardDescription>Configure SMS and email notifications</CardDescription>
@@ -133,9 +133,9 @@ export default function SettingsPage() {
             </div>
           </CardHeader>
           <CardContent className="space-y-3">
-            <div className="flex items-center justify-between p-4 border rounded-lg bg-green-50 border-green-200">
+            <div className="flex items-center justify-between p-4 border rounded-lg bg-[#7A9D7E]/10 border-[#7A9D7E]/20">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-gradient-to-br from-red-500 to-red-600 rounded-lg flex items-center justify-center text-white font-bold">
+                <div className="w-12 h-12 bg-gradient-to-br from-[#8B7355] to-[#6B5444] rounded-lg flex items-center justify-center text-white font-bold">
                   T
                 </div>
                 <div>
@@ -144,7 +144,7 @@ export default function SettingsPage() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <Check className="text-green-600" size={20} />
+                <Check className="text-[#7A9D7E]" size={20} />
                 <Button variant="outline" size="sm">
                   Configure
                 </Button>
@@ -153,7 +153,7 @@ export default function SettingsPage() {
 
             <div className="flex items-center justify-between p-4 border rounded-lg">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-700 rounded-lg flex items-center justify-center text-white font-bold">
+                <div className="w-12 h-12 bg-gradient-to-br from-[#D4A574] to-[#A68968] rounded-lg flex items-center justify-center text-white font-bold">
                   S
                 </div>
                 <div>
@@ -172,7 +172,7 @@ export default function SettingsPage() {
         <Card>
           <CardHeader>
             <div className="flex items-center gap-2">
-              <CreditCard className="text-green-600" size={24} />
+              <CreditCard className="text-[#7A9D7E]" size={24} />
               <div>
                 <CardTitle>Payment & Billing</CardTitle>
                 <CardDescription>Manage your subscription and payment method</CardDescription>
@@ -180,7 +180,7 @@ export default function SettingsPage() {
             </div>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="flex items-center justify-between p-4 border rounded-lg bg-purple-50 border-purple-200">
+            <div className="flex items-center justify-between p-4 border rounded-lg bg-[#8B7355]/10 border-[#8B7355]/20">
               <div>
                 <p className="font-semibold">Current Plan: Starter</p>
                 <p className="text-sm text-gray-600">$49/month • Renews on Nov 23, 2025</p>
@@ -192,7 +192,7 @@ export default function SettingsPage() {
 
             <div className="flex items-center justify-between p-4 border rounded-lg">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center text-white">
+                <div className="w-12 h-12 bg-gradient-to-br from-[#8B7355] to-[#6B5444] rounded-lg flex items-center justify-center text-white">
                   <CreditCard size={24} />
                 </div>
                 <div>
@@ -211,7 +211,7 @@ export default function SettingsPage() {
         <Card>
           <CardHeader>
             <div className="flex items-center gap-2">
-              <Users className="text-orange-600" size={24} />
+              <Users className="text-[#A68968]" size={24} />
               <div>
                 <CardTitle>Team Management</CardTitle>
                 <CardDescription>Invite team members to collaborate</CardDescription>
@@ -221,7 +221,7 @@ export default function SettingsPage() {
           <CardContent className="space-y-3">
             <div className="flex items-center justify-between p-4 border rounded-lg">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center text-white font-semibold">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#8B7355] to-[#6B5444] flex items-center justify-center text-white font-semibold">
                   JD
                 </div>
                 <div>
@@ -229,7 +229,7 @@ export default function SettingsPage() {
                   <p className="text-sm text-gray-600">Owner • john@example.com</p>
                 </div>
               </div>
-              <span className="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">
+              <span className="px-3 py-1 bg-[#8B7355]/20 text-[#8B7355] rounded-full text-sm font-medium">
                 Owner
               </span>
             </div>
@@ -276,7 +276,7 @@ export default function SettingsPage() {
       <Card>
         <CardHeader>
           <div className="flex items-center gap-2">
-            <Bell className="text-blue-600" size={24} />
+            <Bell className="text-[#D4A574]" size={24} />
             <div>
               <CardTitle>Notification Preferences</CardTitle>
               <CardDescription>Choose what notifications you receive</CardDescription>
@@ -314,7 +314,7 @@ export default function SettingsPage() {
       <Card>
         <CardHeader>
           <div className="flex items-center gap-2">
-            <Shield className="text-red-600" size={24} />
+            <Shield className="text-[#8B7355]" size={24} />
             <div>
               <CardTitle>Security</CardTitle>
               <CardDescription>Manage your account security</CardDescription>
@@ -328,7 +328,7 @@ export default function SettingsPage() {
           <Button variant="outline" className="w-full justify-start">
             Enable Two-Factor Authentication
           </Button>
-          <Button variant="outline" className="w-full justify-start text-red-600 hover:text-red-700">
+          <Button variant="outline" className="w-full justify-start text-[#8B7355] hover:text-[#6B5444]">
             Delete Account
           </Button>
         </CardContent>

@@ -87,52 +87,11 @@ export default function AudiencePage() {
             <Upload className="mr-2" size={20} />
             Import CSV
           </Button>
-          <Button className="bg-gradient-to-r from-purple-600 to-blue-600">
+          <Button className="bg-gradient-to-r from-[#8B7355] to-[#6B5444]">
             <Plus className="mr-2" size={20} />
             Add Customer
           </Button>
         </div>
-      </div>
-
-      {/* Stats Cards */}
-      <div className="grid gap-4 md:grid-cols-4">
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription>Total Customers</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <p className="text-3xl font-bold">{mockCustomers.length}</p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription>Nearby (≤2 mi)</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <p className="text-3xl font-bold text-green-600">
-              {mockCustomers.filter(c => parseFloat(c.distance) <= 2).length}
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription>On Waitlist</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <p className="text-3xl font-bold text-blue-600">0</p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription>Active This Month</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <p className="text-3xl font-bold text-purple-600">4</p>
-          </CardContent>
-        </Card>
       </div>
 
       {/* Filters and Search */}
@@ -161,7 +120,7 @@ export default function AudiencePage() {
             <button
               className={`px-4 py-2 font-medium ${
                 selectedTab === 'all'
-                  ? 'text-purple-600 border-b-2 border-purple-600'
+                  ? 'text-[#8B7355] border-b-2 border-[#8B7355]'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
               onClick={() => setSelectedTab('all')}
@@ -171,7 +130,7 @@ export default function AudiencePage() {
             <button
               className={`px-4 py-2 font-medium ${
                 selectedTab === 'nearby'
-                  ? 'text-purple-600 border-b-2 border-purple-600'
+                  ? 'text-[#8B7355] border-b-2 border-[#8B7355]'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
               onClick={() => setSelectedTab('nearby')}
@@ -181,7 +140,7 @@ export default function AudiencePage() {
             <button
               className={`px-4 py-2 font-medium ${
                 selectedTab === 'waitlist'
-                  ? 'text-purple-600 border-b-2 border-purple-600'
+                  ? 'text-[#8B7355] border-b-2 border-[#8B7355]'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
               onClick={() => setSelectedTab('waitlist')}
@@ -208,7 +167,7 @@ export default function AudiencePage() {
                 className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 transition"
               >
                 <div className="flex items-center gap-4 flex-1">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center text-white font-semibold text-lg">
+                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#8B7355] to-[#6B5444] flex items-center justify-center text-white font-semibold text-lg">
                     {customer.name.split(' ').map(n => n[0]).join('')}
                   </div>
 
@@ -256,7 +215,7 @@ export default function AudiencePage() {
       </Card>
 
       {/* Quick Actions */}
-      <Card className="bg-gradient-to-br from-purple-600 to-blue-600 text-white border-0">
+      <Card className="bg-gradient-to-br from-[#8B7355] to-[#6B5444] text-white border-0">
         <CardHeader>
           <CardTitle>Build Your Audience</CardTitle>
           <CardDescription className="text-white/80">
@@ -264,7 +223,7 @@ export default function AudiencePage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="flex gap-3">
-          <Button className="bg-white text-purple-600 hover:bg-gray-100">
+          <Button className="bg-white text-[#8B7355] hover:bg-gray-100">
             <Upload className="mr-2" size={20} />
             Import Contacts
           </Button>

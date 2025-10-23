@@ -47,9 +47,9 @@ const discountData = [
 ]
 
 const channelData = [
-  { name: 'SMS', value: 45, color: '#8b5cf6' },
-  { name: 'Email', value: 35, color: '#3b82f6' },
-  { name: 'Push', value: 20, color: '#10b981' }
+  { name: 'SMS', value: 45, color: '#8B7355' },
+  { name: 'Email', value: 35, color: '#D4A574' },
+  { name: 'Push', value: 20, color: '#7A9D7E' }
 ]
 
 const timeSlotData = [
@@ -85,11 +85,11 @@ export default function AnalyticsPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
-            <DollarSign className="h-4 w-4 text-green-600" />
+            <DollarSign className="h-4 w-4 text-[#7A9D7E]" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">$2,740</div>
-            <div className="flex items-center text-xs text-green-600 mt-1">
+            <div className="flex items-center text-xs text-[#7A9D7E] mt-1">
               <TrendingUp size={12} className="mr-1" />
               +24% from last week
             </div>
@@ -99,11 +99,11 @@ export default function AnalyticsPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Slots Filled</CardTitle>
-            <Calendar className="h-4 w-4 text-purple-600" />
+            <Calendar className="h-4 w-4 text-[#A68968]" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">33</div>
-            <div className="flex items-center text-xs text-green-600 mt-1">
+            <div className="flex items-center text-xs text-[#7A9D7E] mt-1">
               <TrendingUp size={12} className="mr-1" />
               +18% from last week
             </div>
@@ -113,11 +113,11 @@ export default function AnalyticsPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Conversion Rate</CardTitle>
-            <Zap className="h-4 w-4 text-blue-600" />
+            <Zap className="h-4 w-4 text-[#D4A574]" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">42%</div>
-            <div className="flex items-center text-xs text-red-600 mt-1">
+            <div className="flex items-center text-xs text-[#8B7355] mt-1">
               <TrendingDown size={12} className="mr-1" />
               -3% from last week
             </div>
@@ -127,7 +127,7 @@ export default function AnalyticsPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Avg Discount</CardTitle>
-            <Users className="h-4 w-4 text-orange-600" />
+            <Users className="h-4 w-4 text-[#A68968]" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">23%</div>
@@ -157,7 +157,7 @@ export default function AnalyticsPage() {
                 yAxisId="left"
                 type="monotone"
                 dataKey="revenue"
-                stroke="#8b5cf6"
+                stroke="#8B7355"
                 strokeWidth={2}
                 name="Revenue ($)"
               />
@@ -165,7 +165,7 @@ export default function AnalyticsPage() {
                 yAxisId="right"
                 type="monotone"
                 dataKey="filled"
-                stroke="#3b82f6"
+                stroke="#D4A574"
                 strokeWidth={2}
                 name="Slots Filled"
               />
@@ -189,7 +189,7 @@ export default function AnalyticsPage() {
                 <XAxis dataKey="discount" />
                 <YAxis />
                 <Tooltip />
-                <Bar dataKey="bookings" fill="#8b5cf6" />
+                <Bar dataKey="bookings" fill="#8B7355" />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -237,7 +237,7 @@ export default function AnalyticsPage() {
                 <XAxis dataKey="time" />
                 <YAxis />
                 <Tooltip />
-                <Bar dataKey="filled" fill="#3b82f6" />
+                <Bar dataKey="filled" fill="#D4A574" />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -250,8 +250,8 @@ export default function AnalyticsPage() {
             <CardDescription>AI-powered recommendations</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="flex gap-3 p-3 bg-green-50 rounded-lg">
-              <TrendingUp className="text-green-600 flex-shrink-0" size={20} />
+            <div className="flex gap-3 p-3 bg-[#7A9D7E]/10 rounded-lg">
+              <TrendingUp className="text-[#7A9D7E] flex-shrink-0" size={20} />
               <div>
                 <p className="font-medium text-sm">Peak Performance</p>
                 <p className="text-sm text-gray-600">
@@ -260,8 +260,8 @@ export default function AnalyticsPage() {
               </div>
             </div>
 
-            <div className="flex gap-3 p-3 bg-blue-50 rounded-lg">
-              <Zap className="text-blue-600 flex-shrink-0" size={20} />
+            <div className="flex gap-3 p-3 bg-[#D4A574]/10 rounded-lg">
+              <Zap className="text-[#D4A574] flex-shrink-0" size={20} />
               <div>
                 <p className="font-medium text-sm">SMS Outperforms</p>
                 <p className="text-sm text-gray-600">
@@ -270,8 +270,8 @@ export default function AnalyticsPage() {
               </div>
             </div>
 
-            <div className="flex gap-3 p-3 bg-purple-50 rounded-lg">
-              <Calendar className="text-purple-600 flex-shrink-0" size={20} />
+            <div className="flex gap-3 p-3 bg-[#8B7355]/10 rounded-lg">
+              <Calendar className="text-[#8B7355] flex-shrink-0" size={20} />
               <div>
                 <p className="font-medium text-sm">Afternoon Rush</p>
                 <p className="text-sm text-gray-600">

@@ -58,13 +58,13 @@ export default function CalendarPage() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'booked':
-        return 'bg-green-100 text-green-700 border-green-200'
+        return 'bg-[#7A9D7E]/20 text-[#7A9D7E] border-[#7A9D7E]/30'
       case 'open':
-        return 'bg-blue-100 text-blue-700 border-blue-200'
+        return 'bg-[#D4A574]/20 text-[#D4A574] border-[#D4A574]/30'
       case 'canceled':
-        return 'bg-red-100 text-red-700 border-red-200'
+        return 'bg-[#8B7355]/20 text-[#8B7355] border-[#8B7355]/30'
       default:
-        return 'bg-gray-100 text-gray-700 border-gray-200'
+        return 'bg-muted/20 text-muted-foreground border-muted/30'
     }
   }
 
@@ -76,7 +76,7 @@ export default function CalendarPage() {
           <h1 className="text-3xl font-bold">Calendar</h1>
           <p className="text-gray-600 mt-1">Manage your appointments and availability</p>
         </div>
-        <Button className="bg-gradient-to-r from-purple-600 to-blue-600">
+        <Button className="bg-gradient-to-r from-[#8B7355] to-[#6B5444]">
           <Plus className="mr-2" size={20} />
           Add Manual Slot
         </Button>
@@ -151,7 +151,7 @@ export default function CalendarPage() {
                         <DollarSign size={14} />
                         <span className="text-sm font-medium">${appointment.price}</span>
                         {appointment.discount && (
-                          <span className="text-xs bg-red-500 text-white px-2 py-0.5 rounded">
+                          <span className="text-xs bg-[#8B7355] text-white px-2 py-0.5 rounded">
                             {appointment.discount}% OFF
                           </span>
                         )}
@@ -159,7 +159,7 @@ export default function CalendarPage() {
                     </div>
                     <div className="flex gap-2">
                       {appointment.status === 'open' && (
-                        <Button size="sm" className="bg-purple-600 hover:bg-purple-700">
+                        <Button size="sm" className="bg-[#8B7355] hover:bg-[#6B5444]">
                           Send Offer
                         </Button>
                       )}
@@ -190,24 +190,24 @@ export default function CalendarPage() {
             <CardContent className="space-y-4">
               <div>
                 <p className="text-sm text-gray-600">Booked</p>
-                <p className="text-2xl font-bold text-green-600">2</p>
+                <p className="text-2xl font-bold text-[#7A9D7E]">2</p>
               </div>
               <div>
                 <p className="text-sm text-gray-600">Open Slots</p>
-                <p className="text-2xl font-bold text-blue-600">1</p>
+                <p className="text-2xl font-bold text-[#D4A574]">1</p>
               </div>
               <div>
                 <p className="text-sm text-gray-600">Canceled</p>
-                <p className="text-2xl font-bold text-red-600">1</p>
+                <p className="text-2xl font-bold text-[#8B7355]">1</p>
               </div>
               <div>
                 <p className="text-sm text-gray-600">Potential Revenue</p>
-                <p className="text-2xl font-bold text-purple-600">$150</p>
+                <p className="text-2xl font-bold text-[#A68968]">$150</p>
               </div>
             </CardContent>
           </Card>
 
-          <Card className="bg-gradient-to-br from-purple-600 to-blue-600 text-white border-0">
+          <Card className="bg-gradient-to-br from-[#8B7355] to-[#6B5444] text-white border-0">
             <CardHeader>
               <CardTitle>Calendar Sync</CardTitle>
               <CardDescription className="text-white/80">
@@ -215,7 +215,7 @@ export default function CalendarPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Button className="w-full bg-white text-purple-600 hover:bg-gray-100">
+              <Button className="w-full bg-white text-[#8B7355] hover:bg-gray-100">
                 <CalendarIcon className="mr-2" size={20} />
                 Connect Now
               </Button>

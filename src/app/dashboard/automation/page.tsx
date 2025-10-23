@@ -72,7 +72,7 @@ export default function AutomationPage() {
           <p className="text-gray-600 mt-1">Set up rules to automatically fill your empty slots</p>
         </div>
         <Button
-          className="bg-gradient-to-r from-purple-600 to-blue-600"
+          className="bg-gradient-to-r from-[#8B7355] to-[#6B5444]"
           onClick={() => setShowCreateModal(true)}
         >
           <Plus className="mr-2" size={20} />
@@ -81,13 +81,13 @@ export default function AutomationPage() {
       </div>
 
       {/* Info Banner */}
-      <Card className="bg-blue-50 border-blue-200">
+      <Card className="bg-[#D4A574]/10 border-[#D4A574]/20">
         <CardHeader>
           <div className="flex items-start gap-3">
-            <Zap className="text-blue-600 mt-1" size={24} />
+            <Zap className="text-[#D4A574] mt-1" size={24} />
             <div>
-              <CardTitle className="text-blue-900">How Automation Works</CardTitle>
-              <CardDescription className="text-blue-700 mt-2">
+              <CardTitle className="text-[#D4A574]">How Automation Works</CardTitle>
+              <CardDescription className="text-[#D4A574]/80 mt-2">
                 When a cancellation occurs, Slottie automatically applies your rules based on how much time
                 remains until the appointment. The system sends personalized offers via your chosen channels
                 to maximize bookings.
@@ -111,8 +111,8 @@ export default function AutomationPage() {
                     <span
                       className={`px-2 py-1 text-xs rounded-full ${
                         rule.active
-                          ? 'bg-green-100 text-green-700'
-                          : 'bg-gray-100 text-gray-600'
+                          ? 'bg-[#7A9D7E]/20 text-[#7A9D7E]'
+                          : 'bg-muted/20 text-muted-foreground'
                       }`}
                     >
                       {rule.active ? 'Active' : 'Inactive'}
@@ -129,7 +129,7 @@ export default function AutomationPage() {
                   <Button variant="ghost" size="icon">
                     <Power size={18} />
                   </Button>
-                  <Button variant="ghost" size="icon" className="text-red-600 hover:text-red-700">
+                  <Button variant="ghost" size="icon" className="text-[#8B7355] hover:text-[#6B5444]">
                     <Trash2 size={18} />
                   </Button>
                 </div>
@@ -138,8 +138,8 @@ export default function AutomationPage() {
             <CardContent>
               <div className="grid md:grid-cols-3 gap-6">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-lg bg-purple-100 flex items-center justify-center">
-                    <Clock className="text-purple-600" size={24} />
+                  <div className="w-12 h-12 rounded-lg bg-[#8B7355]/20 flex items-center justify-center">
+                    <Clock className="text-[#8B7355]" size={24} />
                   </div>
                   <div>
                     <p className="text-sm text-gray-600">Time Window</p>
@@ -148,8 +148,8 @@ export default function AutomationPage() {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-lg bg-green-100 flex items-center justify-center">
-                    <DollarSign className="text-green-600" size={24} />
+                  <div className="w-12 h-12 rounded-lg bg-[#7A9D7E]/20 flex items-center justify-center">
+                    <DollarSign className="text-[#7A9D7E]" size={24} />
                   </div>
                   <div>
                     <p className="text-sm text-gray-600">Discount</p>
@@ -158,8 +158,8 @@ export default function AutomationPage() {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center">
-                    <MessageSquare className="text-blue-600" size={24} />
+                  <div className="w-12 h-12 rounded-lg bg-[#D4A574]/20 flex items-center justify-center">
+                    <MessageSquare className="text-[#D4A574]" size={24} />
                   </div>
                   <div>
                     <p className="text-sm text-gray-600">Channels</p>
@@ -244,7 +244,7 @@ export default function AutomationPage() {
               </div>
 
               <div className="flex gap-3 pt-4">
-                <Button className="flex-1 bg-gradient-to-r from-purple-600 to-blue-600">
+                <Button className="flex-1 bg-gradient-to-r from-[#8B7355] to-[#6B5444]">
                   Create Rule
                 </Button>
                 <Button
@@ -261,7 +261,7 @@ export default function AutomationPage() {
       )}
 
       {/* Test Automation */}
-      <Card className="bg-gradient-to-br from-purple-600 to-blue-600 text-white border-0">
+      <Card className="bg-gradient-to-br from-[#8B7355] to-[#6B5444] text-white border-0">
         <CardHeader>
           <CardTitle>Test Your Automation</CardTitle>
           <CardDescription className="text-white/80">
@@ -269,7 +269,7 @@ export default function AutomationPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <Button className="bg-white text-purple-600 hover:bg-gray-100">
+          <Button className="bg-white text-[#8B7355] hover:bg-gray-100">
             <Zap className="mr-2" size={20} />
             Send Test Offer
           </Button>
